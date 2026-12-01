@@ -1,0 +1,6 @@
+{
+    "slate": {
+      "dev_command": "npx cross-var vite --port $ZC_SLATE_PORT"
+    }
+  }
+  

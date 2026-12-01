@@ -1,0 +1,15 @@
+{
+  "functions": {
+    "targets": [
+      "backend"
+    ],
+    "ignore": [],
+    "source": "functions"
+  },
+  "slate": [
+    {
+      "name": "frontend",
+      "source": "D:\\MTB\\frontend"
+    }
+  ]
+}

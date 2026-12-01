@@ -1,0 +1,11 @@
+{
+  "name": "MyTravelBox Guide Portal",
+  "short_name": "MTB Guide",
+  "description": "Trip updates and photo sharing for MyTravelBox guides.",
+  "start_url": "/guide",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f5f2",
+  "theme_color": "#f26b1d",
+  "icons": [{ "src": "/mtb-guide.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,0 +1,12 @@
+{
+	"name": "backend",
+	"version": "1.0.0",
+	"main": "index.js",
+	"scripts": { "test": "node --test" },
+	"author": "honeywalia@mytravelbox.in",
+	"dependencies": {
+		"express": "^4.21.2",
+		"zcatalyst-sdk-node": "^2.5.0",
+		"zod": "^4.6.7"
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"deployment": {
+		"name": "backend",
+		"stack": "node24",
+		"type": "advancedio",
+		"env_variables": {
+      "ALLOWED_ORIGINS": "https://frontend-hemnvhvs.onslate.in,https://frontend-hemnhyvs.onslate.in,http://localhost:3000,http://localhost:3001,http://localhost:3003,http://localhost:4800,http://localhost:4802",
+      "MTB_PARENT_ROLE_ID": "76125000000072374",
+      "MTB_GUIDE_ROLE_ID": "76125000000072372"
+		}
+	},
+	"execution": {
+		"main": "index.js"
+	}
+}

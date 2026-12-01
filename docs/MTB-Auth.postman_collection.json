@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "MyTravelBox App-Managed Portal Authentication",
+    "description": "Custom portal credentials and session APIs. Catalyst Hosted Authentication/User Management are not used. Keep bootstrap secrets and session tokens in a private Postman environment; never export live values.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://mtb-connect-60090948904.development.catalystserverless.in/server/backend" },
+    { "key": "portal_session", "value": "" },
+    { "key": "bootstrap_secret", "value": "" },
+    { "key": "setup_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Custom portal login",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"guide@example.com\",\n  \"password\": \"replace-with-password\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/auth/login", "description": "On success, set portal_session to data.token in a private environment. Do not log or export that value." }
+    },
+    {
+      "name": "Bootstrap first Super Admin (one time)",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "X-MTB-Bootstrap-Secret", "value": "{{bootstrap_secret}}" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"full_name\": \"Portal Admin\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/auth/bootstrap-admin", "description": "Only works before any Super Admin exists. Save data.setup_token securely, use it once at /auth/set-password, then remove the bootstrap secret from Catalyst." }
+    },
+    {
+      "name": "Set initial or reset password",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"token\": \"{{setup_token}}\",\n  \"password\": \"replace-with-a-strong-password\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/auth/set-password", "description": "Use a one-time token returned by bootstrap or an authenticated Super Admin reset. Password must be at least 12 characters." }
+    },
+    {
+      "name": "Check current portal role/status",
+      "request": { "method": "GET", "header": [{ "key": "X-Portal-Session", "value": "{{portal_session}}" }], "url": "{{base_url}}/check-role" }
+    },
+    {
+      "name": "Create Parent or Guide account (Super Admin)",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "X-Portal-Session", "value": "{{portal_session}}" }], "body": { "mode": "raw", "raw": "{\n  \"full_name\": \"Guide User\",\n  \"email\": \"guide@example.com\",\n  \"role\": \"Guide\",\n  \"account_status\": \"Pending\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/create-user", "description": "Creates a Pending app-managed account and returns a one-time setup token for trusted manual delivery until an email provider is configured." }
+    },
+    {
+      "name": "Request password reset (generic response)",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"guide@example.com\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/auth/forgot-password", "description": "Returns the same generic response for known and unknown addresses. Delivery remains disabled until an email provider adapter is configured." }
+    },
+    {
+      "name": "Issue reset token (Super Admin)",
+      "request": { "method": "POST", "header": [{ "key": "X-Portal-Session", "value": "{{portal_session}}" }], "url": "{{base_url}}/users/{{account_rowid}}/reset", "description": "Returns a single-use password setup token for trusted manual delivery; invalidates the account's existing sessions." }
+    },
+    {
+      "name": "Change account status (Super Admin)",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "X-Portal-Session", "value": "{{portal_session}}" }], "body": { "mode": "raw", "raw": "{\n  \"account_status\": \"Active\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{base_url}}/users/{{account_rowid}}/status", "description": "Set Active, Pending, or Inactive. Account status is checked on each protected API request." }
+    },
+    {
+      "name": "Sign out and invalidate app session",
+      "request": { "method": "POST", "header": [{ "key": "X-Portal-Session", "value": "{{portal_session}}" }], "url": "{{base_url}}/auth/logout" }
+    }
+  ]
+}

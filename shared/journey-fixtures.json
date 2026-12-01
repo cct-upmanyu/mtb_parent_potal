@@ -1,0 +1,19 @@
+[
+  {
+    "name": "overdue payment outranks document actions",
+    "actions": [
+      { "kind": "rejected-document", "title": "Resubmit passport", "detail": "A clearer copy is needed." },
+      { "kind": "overdue-payment", "title": "Pay installment", "detail": "Past due." }
+    ],
+    "selected": "overdue-payment"
+  },
+  {
+    "name": "first incomplete step locks later steps",
+    "steps": [
+      { "name": "Registration", "status": "Completed", "description": "Done." },
+      { "name": "Consent & Details", "status": "Action required", "description": "Needed." },
+      { "name": "Payments", "status": "Completed", "description": "Paid." }
+    ],
+    "expectedStatuses": ["Completed", "Action required", "Locked"]
+  }
+]
